@@ -1,12 +1,13 @@
 #pragma once
 #include "translations.hpp"
 #include "qol-ui.hpp"
+#include "release-radar.hpp"
 #include <unordered_map>
 #include <array>
 
 namespace ko::modui {
 using View=std::string_view;
-enum Scope { None, GeodeUI, GlobedUI, FilterTags, QolUI, MegaUI, Both };
+enum Scope { None, GeodeUI, GlobedUI, FilterTags, QolUI, MegaUI, RadarUI, Both };
 struct Entry { Scope scope; View key, text; };
 inline constexpr Entry entries[]={
 #include "mod-ui.inc"
@@ -139,6 +140,7 @@ inline bool hasHangul(View raw) {
     return false;
 }
 inline std::string translate(Scope scope,View raw) {
+    if(scope==RadarUI) return radar::translate(raw);
     if(raw.empty() || raw.size()>(scope==GlobedUI ? 2048u : 1200u)) return {};
     auto key=settingsKey(raw);
     auto text=lookup(scope,key);

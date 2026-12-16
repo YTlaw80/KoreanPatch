@@ -1,18 +1,23 @@
 #pragma once
 #include <Geode/ui/Toggler.hpp>
+#include <Geode/ui/Notification.hpp>
 #include <Geode/ui/Button.hpp>
 
 namespace {
 namespace modUI {
 using namespace ko::modui;
 using namespace geode::prelude;
-inline bool loaderUI=false, onlineUI=false, qolUI=false, megaUI=false;
-inline bool anyEnabled() { return loaderUI || onlineUI || qolUI || megaUI; }
+inline bool loaderUI=false, onlineUI=false, qolUI=false, megaUI=false, radarUI=false;
+inline bool anyEnabled() { return loaderUI || onlineUI || qolUI || megaUI || radarUI; }
 inline bool accepts(Scope domain) {
     return ((domain==GeodeUI || domain==FilterTags) && loaderUI) || (domain==GlobedUI && onlineUI) ||
-           (domain==QolUI && qolUI) || (domain==MegaUI && megaUI);
+           (domain==QolUI && qolUI) || (domain==MegaUI && megaUI) || (domain==RadarUI && radarUI);
 }
 inline void load() {
+    if(Loader::get()->isModLoaded(ko::radar::modID)) {
+        radarUI=enabled("release-radar");
+        listenForSettingChanges<bool>("release-radar",[](bool on){radarUI=on;});
+    }
     if(Loader::get()->isModLoaded(ko::mega::modID)) {
         megaUI=enabled("megahack");
         listenForSettingChanges<bool>("megahack",[](bool on){megaUI=on;});
@@ -64,11 +69,13 @@ Scope scope(CCNode* node,View raw={}) {
                 auto setting=settingNode->getSetting();
                 if(!setting) return None;
                 auto mod=setting->getModID();
+                if(mod==ko::radar::modID) return RadarUI;
                 return mod=="geode.loader" ? GeodeUI : mod=="dankmeme.globed2" ? GlobedUI :
                        mod=="thesillydoggo.qolmod" ? QolUI : mod==ko::mega::modID ? MegaUI : None;
             }
         }
         if(kind=="FLAlertLayer" || kind.ends_with("MDPopup") || kind.ends_with("QuickPopup")) {
+            if(radarUI && node->getUserObject("radar-dialog"_spr)) return RadarUI;
             if(node->getUserObject("mega-dialog"_spr)) return MegaUI;
             if(node->getUserObject("qol-dialog"_spr)) return QolUI;
             if(node->getUserObject("globed-dialog"_spr)) return GlobedUI;
@@ -124,7 +131,7 @@ void markAlert(FLAlertLayer* alert,View kind) {
             if(!area) continue;
             auto raw=area->getText().view();
             if(raw.size()<32 || raw.size()>2048) break;
-            for(auto d:{GeodeUI,GlobedUI,QolUI,MegaUI}) {
+            for(auto d:{RadarUI,GeodeUI,GlobedUI,QolUI,MegaUI}) {
                 if(!accepts(d)) continue;
                 auto text=translate(d,raw);
                 if(text.empty()) continue;
@@ -139,7 +146,7 @@ void markAlert(FLAlertLayer* alert,View kind) {
         }
     }
     if(accepts(domain)) {
-        auto key=domain==MegaUI ? "mega-dialog"_spr : domain==QolUI ? "qol-dialog"_spr :
+        auto key=domain==RadarUI ? "radar-dialog"_spr : domain==MegaUI ? "mega-dialog"_spr : domain==QolUI ? "qol-dialog"_spr :
                  domain==GlobedUI ? "globed-dialog"_spr : "loader-dialog"_spr;
         alert->setUserObject(key,CCBool::create(true));
     }
@@ -370,6 +377,18 @@ void entered(CCNode* node) {
     auto native=geode::cast::exact_cast<geode::Label*>(node);
     if(!bitmap && !native) return;
     auto raw=bitmap ? bitmap->getString() : native->getString();
+    if(radarUI && native && raw && node->getParent()) {
+        auto text=ko::radar::notification(raw);
+        if(!text.empty()) {
+            auto toast=typeinfo_cast<geode::Notification*>(node->getParent()->getParent());
+            auto api=korean_text::get();
+            if(toast && api && api->addFonts && api->addFonts(native)) {
+                toast->setString(text);
+                glyphInk::applyPanel(native,false);
+                return;
+            }
+        }
+    }
     auto id=node->getID().view();
     bool live=id=="page-label" || id=="status-label" || id=="status-title-label" ||
               id=="update-count-label" || connectionLabel(id) || id=="errors-label";
@@ -386,11 +405,16 @@ void entered(CCNode* node) {
         auto key=ko::settingsKey(source);
         auto const& dict=dictionaries();
         if(!dict[GeodeUI].contains(key) && !dict[GlobedUI].contains(key) && !dict[FilterTags].contains(key) &&
+           !(radarUI && !ko::radar::lookup(ko::radar::settings,source).empty()) &&
            !(megaUI && (korean || dict[MegaUI].contains(key))) &&
            !(qolUI && (dict[QolUI].contains(key) || ko::qol::candidate(key))) &&
            dynamic(GeodeUI,key).empty() && dynamic(GlobedUI,key).empty()) return;
     }
     auto d=scope(node,raw ? View(raw) : View{});
+    if(radarUI && heading && raw && View(raw)=="Settings for Release Radar" && d==GeodeUI) {
+        nativeText(native,GeodeUI,raw,true);
+        return;
+    }
     if(d==GeodeUI && id=="title-label" && raw && View(raw)=="Settings for Globed") d=GlobedUI;
     if(!accepts(d)) return;
     if(bitmap) {

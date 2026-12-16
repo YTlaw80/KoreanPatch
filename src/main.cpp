@@ -1007,7 +1007,8 @@ class $modify(KoreanDropDown,GJDropDownLayer) {
 class $modify(KoreanPopup,FLAlertLayer) {
     void show() {
         auto kind=geode::cocos::getObjectName(this);
-        if(profileView::active && profileView::prepare(this,kind)) {
+        if((modUI::radarUI && radarView::prepare(this,kind)) ||
+           (profileView::active && profileView::prepare(this,kind))) {
             FLAlertLayer::show();
             return;
         }

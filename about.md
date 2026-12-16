@@ -23,6 +23,10 @@ Korean graphics adapted from **GDKP v2.207.0 by bpforest** (bpforest.gdkp), used
 
 You can switch each group off in the patch settings. Reopen a screen to apply changes. Some dialogs, help text and image labels remain in English. Keep **Korean Text API** installed.
 
+## Release Radar Korean
+
+Open **Geode > RR** for Korean update checks, notifications, settings, installation warnings and restart prompts. Mod names, versions and repository addresses stay unchanged. **Release Radar Korean** is on by default. Reopen RR after changing it.
+
 ## Multi Profile Korean
 
 With Multi Profile installed, open **Settings > Account > More > Multi Profiles**. The patch translates profile management, restart prompts, Trash, help and alerts. Profile and account names stay unchanged. **Multi Profile Korean** is on by default. Reopen **Account > More** after changing it.
@@ -61,6 +65,10 @@ Translates lobby, room settings, ranked matches, duels, results and help in Vers
 - 게임 종료 확인, 제작 메뉴 버튼, 검색, 일시정지와 통계 화면을 지원합니다.
 
 패치 설정에서 항목별로 번역을 끌 수 있습니다. 설정을 바꾼 뒤 해당 화면을 다시 여세요. 일부 팝업, 도움말과 이미지 속 글자는 영어로 남을 수 있습니다. 패치를 사용하려면 **Korean Text API**를 계속 활성화해 두세요.
+
+## Release Radar 한국어 지원
+
+**Geode > RR**에서 업데이트 목록, 호환성 검사, 알림, 설정, 설치 경고와 재시작 안내를 한글로 표시합니다. 모드 이름, 버전과 저장소 주소는 원문을 유지합니다. **Release Radar Korean**은 기본으로 켜져 있습니다. 설정을 바꾼 뒤 RR 창을 다시 여세요.
 
 ## 멀티 프로필 한국어 지원
 

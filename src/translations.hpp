@@ -26,7 +26,7 @@ enum Screen : std::uint64_t {
     BrowserTitle=1ull<<33, SearchPrompt=1ull<<34, AdvancedSearch=1ull<<35, SkipDialog=1ull<<36,
     Social=1ull<<37, SocialFriends=1ull<<38, SocialPrivacy=1ull<<39, SocialPrompt=1ull<<40,
     SocialRow=1ull<<41, SocialNotice=1ull<<42, SocialAlert=1ull<<43, SocialInfo=1ull<<44, SocialPost=1ull<<45,
-    MultiProfile=1ull<<46
+    MultiProfile=1ull<<46, RadarDialog=1ull<<47
 };
 // The current options UI is tabbed. Older options screens and platform-
 // specific popups still use the same labels and descriptions.

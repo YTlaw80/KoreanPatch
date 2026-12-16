@@ -1,3 +1,9 @@
+# v1.2.0
+
+Added **Release Radar Korean** for the update list, compatibility checks, notifications, settings, installation warnings, errors and restart prompts. Toggle it separately from **Geode Korean** and reopen RR.
+
+**Release Radar Korean**을 추가했습니다. 업데이트 목록, 호환성 검사, 알림, 설정, 설치 경고, 오류와 재시작 안내를 번역합니다. **Geode Korean**과 별개로 설정할 수 있습니다. 변경 후 RR 창을 다시 여세요.
+
 # v1.1.0
 
 Added Korean support for **Multi Profile**. The profile list, creation and rename dialogs, reordering, restart prompts, Trash, help and errors now appear in Korean. Profile and account names stay unchanged.

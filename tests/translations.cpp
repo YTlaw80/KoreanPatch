@@ -18,6 +18,45 @@
 int main() {
     using namespace ko;
     {
+        using modui::RadarUI;
+        std::set<std::string_view> keys;
+        for(auto entry:radar::labels) {
+            if(!keys.insert(entry.source).second || entry.text.empty() ||
+               modui::translate(RadarUI,entry.source)!=entry.text) return 181;
+        }
+        for(auto entry:radar::settings)
+            if(modui::translate(RadarUI,entry.source)!=entry.text) return 182;
+        for(auto entry:radar::errors)
+            if(radar::dialog("Update stopped",std::string(entry.source)+"\nThe installed file was kept.")!=
+               std::string(entry.text)+"\n기존 설치 파일은 그대로 유지했어요.") return 183;
+        if(radar::translate("2 updates  /  63 linked mods  /  3 waiting for API reset")!="업데이트 2개  /  연결된 모드 63개  /  API 한도 초기화 대기 3개" ||
+           radar::translate("0 updates  /  1 linked mods")!="업데이트 0개  /  연결된 모드 1개" ||
+           radar::translate("Checking releases...   16 sources left")!="릴리스 확인 중...  저장소 16개 남음" ||
+           radar::translate("Updating Ab.Test...")!="Ab.Test 업데이트 중..." ||
+           radar::translate("HTTP 404")!="HTTP 오류 404" ||
+           !radar::translate("2 updates  /  XY linked mods").empty() ||
+           !radar::translate("GH  A/B").empty() || !radar::translate("v1.0.0 -> v1.1.0").empty()) return 184;
+        if(radar::notification("Release Radar: 1 update in Geode").empty() ||
+           radar::notification("Release Radar: 20 updates in Geode").empty() ||
+           !radar::notification("Other: 1 update in Geode").empty()) return 185;
+        for(auto host:{"github.com","gitlab.com"}) {
+            std::string url=std::string("https://")+host+"/Team/Repo";
+            auto body="<cy>My.Mod</c>  v1.0.0 -> <cg>v2.0.0</c>\n"+url+"\nThis release runs external code. Only install it if you\ntrust this source.\n";
+            auto text=radar::dialog("External update",body+"SHA-256 will be checked.");
+            if(!text.contains(url) || !text.contains("<cy>My.Mod</c> v1.0.0 -> <cg>v2.0.0</c>") ||
+               !text.contains("SHA-256") || !text.contains("신뢰") ||
+               !radar::dialog("External update",body+"<cr>No publisher checksum.</c>").contains("<cr>배포자") ||
+               !radar::dialog("Another update",body+"No publisher checksum.").empty() ||
+               !radar::dialog("External update",body+"Unknown warning.").empty()) return 186;
+        }
+        if(!radar::dialog("Restart","Restart now?").empty() ||
+           radar::dialog("Restart","Restart Geometry Dash to load your updates?").empty() ||
+           !radar::failure("Required by Some.Mod at another version.").contains("Some.Mod") ||
+           !radar::failure("Missing or incompatible dependency: Ab.C").contains("Ab.C") ||
+           !radar::failure("Conflicts with Ab.C").contains("Ab.C")) return 187;
+        std::cout<<"Verified Release Radar controls, statuses, alerts, settings and source preservation.\n";
+    }
+    {
         std::set<std::string_view> controls, alerts;
         for(auto [source,text]:profiles::controls) {
             if(!controls.insert(source).second || text.empty() || translate(MultiProfile,source)!=text) return 171;

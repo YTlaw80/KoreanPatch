@@ -175,7 +175,7 @@ struct Binding final : CCObject {
             float x=box.width*.5f;
             if(screen==ko::MultiProfile && font->getAnchorPoint().x>.9f)
                 x=box.width-size.width*factor*.5f;
-            if((screen==ko::SocialNotice || screen==ko::MultiProfile) && font->getAnchorPoint().x<.1f)
+            if((screen==ko::SocialNotice || screen==ko::MultiProfile || domain==ko::modui::RadarUI) && font->getAnchorPoint().x<.1f)
                 x=size.width*factor*.5f;
             if(screen==ko::EditorPause && (raw.starts_with("Objects:") || raw.starts_with("Length:"))) {
                 // These counters have different centered bounds. Align both
@@ -503,6 +503,7 @@ void checkLobby(CCNode* node,unsigned depth) {
 }
 
 #include "mod-ui-view.hpp"
+#include "release-radar-view.hpp"
 
 #include "secret-view.hpp"
 #include "social-view.hpp"
