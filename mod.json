@@ -1,0 +1,28 @@
+{
+  "geode": "6.1.0",
+  "gd": {"win": "2.2091", "mac": "2.2091", "ios": "2.2091", "android": "2.2091"},
+  "id": "ytlaw80.korean_patch",
+  "name": "Korean Patch",
+  "version": "v1.0.0",
+  "developer": "ytlaw80",
+  "links": {"source": "https://github.com/YTlaw80/KoreanPatch"},
+  "description": "Korean UI for Geometry Dash, its editor, Globed, VERSUS and Eclipse. GDKP artwork by bpforest.",
+  "tags": ["interface", "offline"],
+  "dependencies": {"ytlaw80.korean_text": "*"},
+  "resources": {"files": ["resources/ytlaw80.korean_patch/*.png", "resources/ytlaw80.korean_patch/icon-unlocks.txt"]},
+  "settings": {
+    "settings": {"type": "bool", "name": "Settings", "default": true},
+    "account": {"type": "bool", "name": "Account", "default": true},
+    "menus": {"type": "bool", "name": "Game Menus", "default": true},
+    "gdkp": {"type": "bool", "name": "GDKP Artwork", "default": true, "description": "Use the included GDKP 2.207 artwork by bpforest. Requires Game Menus. Reopen the screen after changes."},
+    "gdkp-classic": {"type": "bool", "name": "GDKP Classic Labels", "default": false, "description": "Use GDKP wording on overlapping titles, creator buttons and difficulty labels. Reopen the screen."},
+    "gdkp-trigger-icons": {"type": "bool", "name": "GDKP Trigger Icons", "default": true, "description": "Korean trigger graphics and editor tools. Requires Game Menus, GDKP Artwork and Editor Triggers. Restart to reload textures."},
+    "triggers": {"type": "bool", "name": "Editor Triggers", "default": true, "description": "Translate trigger controls, values and help. Reopen the trigger to apply."},
+    "geode-ui": {"type": "bool", "name": "Geode Korean", "default": true, "description": "Translate the mod browser and Geode settings. Reopen the menu to apply."},
+    "globed-ui": {"type": "bool", "name": "Globed Korean", "default": true, "description": "Translate Globed menus, rooms and settings. Reopen the screen to apply."},
+    "qol-ui": {"type": "bool", "name": "QOL Mod Korean", "default": true, "description": "Translate QOLMod menus, controls and help from English. Reopen the menu to apply."},
+    "versus": {"type": "bool", "name": "VERSUS Korean", "default": true, "description": "Translate menus and prompts in tipp7.versus. Reopen the Versus screen after changing this."},
+    "megahack": {"type": "bool", "name": "Mega Hack Korean", "default": true, "description": "Select built-in Korean for English Mega Hack v9 on exit. Disable and restart with both mods enabled to restore the previous language. Also translates Geode settings. On Apple silicon with Mega Hack 9.3.0, fill Korean menu gaps automatically at startup."},
+    "eclipse": {"type": "bool", "name": "Eclipse Korean", "default": true, "description": "Fill missing translations in Eclipse Korean on game exit. Restart with Eclipse enabled to apply or restore. Other mods are excluded."}
+  }
+}

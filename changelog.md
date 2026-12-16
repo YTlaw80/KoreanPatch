@@ -1,0 +1,47 @@
+# v1.0.0
+
+Added Korean profile, friends and notification screens, including request tabs, privacy settings, chat controls, filters and help.
+
+Added file-based translations for common icon unlock requirements, including collection counts, levels, shops and Paths. Reopen the item popup to pick up local edits.
+
+The main menu now uses bpforest’s 일일보상 chest with either label style. The Daily level button still reads 데일리.
+
+Restored the original Build, Edit and Delete icons above the Korean captions in the editor.
+
+Translated the editor pause menu, including save actions, audio controls, Editor Music hints, the Tinker button and low-detail object counts.
+
+Included 287 Korean UI frames adapted from GDKP v2.207.0 by bpforest. All 15 creator buttons use matching bitmap lettering. The Progression button now reads GDDP. Trigger art defaults on with new labels for Percent and editor tools.
+
+Translated the BetterInfo list reward notice and the Paths of Power checkbox and help. The reward count keeps its green highlight.
+
+Added green Korean pixel titles for the logo, New Best, Practice Complete, Daily, Weekly, Event, Featured, Top Lists, Paths, all ten individual paths and Vault. Game Menus controls these titles.
+
+First Korean UI translation for selected game menus, settings and account screens. The patch uses Korean Text API for local rendering and preserves the original game files. Creator menu captions preserve the button gradient and add a shadow for readability. The Map keeps its gray background in GD 2.2091. The main menu uses the original three icons without captions. The quit confirmation, Versus title and Paths button use Korean.
+
+Official level names and achievement conditions on the level selector stay in English. Progress labels and the separate achievement list use Korean. Added Korean titles for Daily, Weekly and Gauntlets.
+
+Added Korean text for settings tabs, information popups, keybinding actions, video settings and parental controls.
+
+Filled 97 missing Eclipse 1.10.2 entries and localized 9 other labels and descriptions. The Eclipse Korean switch restores the previous language file on a normal exit if it has not been changed since the patch wrote it.
+
+Added Editor Triggers for trigger fields, choices, easing, events and 126 help entries. Preserves trigger names, numeric values and text inputs.
+
+Added Korean level lengths, phonetic difficulty names, rating guides, level statistics and result labels under Game Menus. Added captions for the standard SD, HD and UHD difficulty faces.
+
+Preserved field and value colors in Level Stats and Level Info. Check new lines before drawing the first page and after page changes.
+
+Added optional Korean captions for Versus v1.1.1 menus, match states, rules and help.
+
+Expanded Versus Korean for spectating, replays, achievements, matchmaking, penalties and account prompts. Added support for composite labels, nested HUDs and changing numeric values.
+
+Removed periodic VERSUS scene scans. VERSUS controls and ordinary bitmap text buttons now render Korean inside the existing label. Image captions and multicolor game statistics keep their existing rendering.
+
+Fixed VERSUS lobby label detection and added season countdowns, tier ratings and split lobby prompts. Preserves account names, rating numbers and the VERSUS logo.
+
+Fixed the VERSUS v1.1.1 entry screen where only Live was translated. The patch now recognizes custom labels in this screen and keeps the profile name and scores unchanged.
+
+Restored VERSUS tier gradients and gold button highlights on Korean text. Added dark outlines to tier and gold glyphs.
+
+Extended VERSUS Season 2 translations to the cup selector, lounge, tier and points tables, map bans, countdowns, battle HUD, results and title unlocks. The confirmation message now hides when the outcome appears in the same scene.
+
+Extended Korean support to VERSUS Classic and Group rooms. Room cards now preserve the level title while translating rules such as lives and time limits. Added host controls, map pools, ready checks, quick chat options, spectator notices and results.

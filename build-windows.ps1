@@ -1,0 +1,17 @@
+$ErrorActionPreference = 'Stop'
+Set-Location $PSScriptRoot
+$deps = $env:KOREAN_PATCH_DEPS
+if (-not $deps) { $deps = "$PSScriptRoot\.deps" }
+if (!(Test-Path $deps)) { $deps = "$PSScriptRoot\..\KoreanText\.deps" }
+if (-not $env:GEODE_SDK) { $env:GEODE_SDK = "$deps\sdk" }
+if (-not $env:GEODE_BINDINGS_REPO_PATH) { $env:GEODE_BINDINGS_REPO_PATH = "$deps\bindings" }
+if (!(Test-Path "$env:GEODE_SDK\bin\6.1.0\Geode.lib")) { throw "Geode SDK 6.1.0 with Geode.lib is required" }
+if (!(Test-Path "$env:GEODE_BINDINGS_REPO_PATH\bindings\2.2091")) { throw "Geode bindings c6ebc08 are required" }
+cmake -S . -B build/native-win -A x64 -DGEODE_DISABLE_CLI_CALLS=ON
+if ($LASTEXITCODE) { throw "CMake configuration failed" }
+cmake --build build/native-win --config Release --parallel 4
+if ($LASTEXITCODE) { throw "Build failed" }
+& .\build\native-win\Release\translation-test.exe
+if ($LASTEXITCODE) { throw "Translation tests failed" }
+Compress-Archive -Path mod.json,about.md,changelog.md,LICENSE.txt,logo.png,resources,build/native-win/Release/ytlaw80.korean_patch.dll -DestinationPath build/native-win/ytlaw80.korean_patch.zip -Force
+Move-Item build/native-win/ytlaw80.korean_patch.zip build/native-win/ytlaw80.korean_patch.geode -Force

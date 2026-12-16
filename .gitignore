@@ -1,0 +1,10 @@
+.deps/
+build/
+.DS_Store
+*.geode
+.env
+.env.*
+__pycache__/
+.vs/
+*.user
+*.new.zip
