@@ -442,6 +442,16 @@ int main() {
         return 140;
     std::cout<<"Verified three skip dialogs and isolated GDKP titles.\n";
     if(!expect(BrowserTitle,"My Levels","내 레벨") ||
+       !expect(BrowserTitle,"Online Levels","온라인 레벨") ||
+       !expect(Search,"Hyped","인기 급상승") ||
+       !expect(BrowserTitle,"Hyped","인기 급상승") ||
+       !expect(BrowserTitle,"Hyped Levels","인기 급상승") ||
+       !expect(BrowserAction,"Get It","다운로드") ||
+       !expect(BrowserAction,"GET IT!","다운로드") ||
+       !expect(BrowserAction,"View","플레이") ||
+       !expect(BrowserAction,"View Profile","") ||
+       !expect(LevelRow,"View","") || !expect(LevelRow,"Get It","") ||
+       !expect(LevelRow,"Online Levels","") || !expect(LevelRow,"Hyped","") ||
        !expect(BrowserTitle,"My Online Levels","내 온라인 레벨") ||
        !expect(BrowserTitle,"My Levels (3: MyFolder)","내 레벨 (3: MyFolder)") ||
        !expect(BrowserTitle,"My Levels (4)","내 레벨 (4)") ||

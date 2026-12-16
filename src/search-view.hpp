@@ -34,6 +34,14 @@ CCLabelBMFont* heading(CCNode* node,CCNode* list,std::string_view key,unsigned d
     return nullptr;
 }
 
+// Only the cell's primary button can switch between Get It and View.
+// Its label can be reused after a download, so resolve the text on draw.
+void action(CCMenuItemSpriteExtra* button) {
+    if(!button || !enabled("menus") || !korean_text::get()) return;
+    auto sprite=typeinfo_cast<ButtonSprite*>(button->getNormalImage());
+    if(sprite && sprite->m_label) vsui::bindButton(sprite->m_label,ko::BrowserAction);
+}
+
 void controls(CCNode* node,CCLabelBMFont* track,unsigned depth=0) {
     if(!node || node==track || depth>10 || typeinfo_cast<CCTextInputNode*>(node) ||
        typeinfo_cast<geode::TextInput*>(node) || typeinfo_cast<geode::Label*>(node) ||
@@ -68,17 +76,35 @@ class $modify(KoreanCreatedLevels,GJListLayer) {
         if(key=="map packs") {
             auto frame=titleFrame(*ko::titles::find("map-packs-title"));
             if(auto art=frame ? CCSprite::createWithSpriteFrame(frame) : nullptr) {
-                // Top Lists uses a full-size sprite 29 points above the list.
-                // Stay relative to this page so rebuilding the list replaces it.
-                art->setPosition({width*.5f,height+29.f});
+                // Use the stock heading's coordinate space and draw above the frame.
+                auto parent=label->getParent();
+                auto bounds=label->boundingBox();
+                // The stock font reserves space below its baseline. Center the
+                // tightly cropped artwork inside the bar instead.
+                art->setPosition({bounds.getMidX(),bounds.getMidY()-2.5f});
+                art->setScale(std::min(1.f,30.f/art->getContentSize().height));
                 art->setID("map-packs-title"_spr);
-                addChild(art,2);
+                int z=label->getZOrder();
+                for(auto child:CCArrayExt<CCNode*>(parent->getChildren()))
+                    z=std::max(z,child->getZOrder());
+                parent->addChild(art,z);
                 label->setVisible(false);
                 return true;
             }
         }
-        vsui::Binding::bind(label,ko::BrowserTitle);
+        auto binding=vsui::Binding::bind(label,ko::BrowserTitle);
+        // Both online headings share the same bar. Leave the end caps clear
+        // and measure in the label's local units, independent of English width.
+        if((key=="online levels" || key=="hyped" || key=="hyped levels") && label->getScaleX()>0)
+            binding->headerWidth=width*.7f/label->getScaleX();
         return true;
+    }
+};
+
+class $modify(KoreanMapPackCell,MapPackCell) {
+    void loadFromMapPack(GJMapPack* pack) {
+        MapPackCell::loadFromMapPack(pack);
+        if(pack) searchView::action(m_viewButton);
     }
 };
 

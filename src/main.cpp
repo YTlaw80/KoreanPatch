@@ -46,6 +46,7 @@
 #include "glyph-ink.hpp"
 #include "difficulty.hpp"
 #include <Geode/modify/LevelCell.hpp>
+#include <Geode/modify/MapPackCell.hpp>
 #include <Geode/modify/LevelListCell.hpp>
 #include <Geode/modify/LevelInfoLayer.hpp>
 #include <Geode/modify/EditLevelLayer.hpp>
@@ -1121,6 +1122,7 @@ class $modify(KoreanKeybindings,KeybindingsLayer) {
 class $modify(KoreanLevelCell,LevelCell) {
     void loadFromLevel(GJGameLevel* level) {
         LevelCell::loadFromLevel(level);
+        if(level) searchView::action(m_button);
         if(level) localize(this,ko::LevelRow,level->m_levelName.c_str(),level->m_creatorName.c_str());
     }
 };

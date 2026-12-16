@@ -26,7 +26,7 @@ enum Screen : std::uint64_t {
     BrowserTitle=1ull<<33, SearchPrompt=1ull<<34, AdvancedSearch=1ull<<35, SkipDialog=1ull<<36,
     Social=1ull<<37, SocialFriends=1ull<<38, SocialPrivacy=1ull<<39, SocialPrompt=1ull<<40,
     SocialRow=1ull<<41, SocialNotice=1ull<<42, SocialAlert=1ull<<43, SocialInfo=1ull<<44, SocialPost=1ull<<45,
-    MultiProfile=1ull<<46, RadarDialog=1ull<<47
+    MultiProfile=1ull<<46, RadarDialog=1ull<<47, BrowserAction=1ull<<48
 };
 // The current options UI is tabbed. Older options screens and platform-
 // specific popups still use the same labels and descriptions.
@@ -418,12 +418,21 @@ inline std::string translate(Screen screen,std::string_view raw) {
             screen==SocialPrompt?S::Prompt:screen==SocialRow?S::Row:screen==SocialNotice?S::Notice:
             screen==SocialAlert?S::Alert:screen==SocialInfo?S::Info:screen==SocialPost?S::Post:S::Panel,raw);
     }
+    if(screen==BrowserAction) {
+        auto key=normalize(raw);
+        if(key=="get it" || key=="get it!") return "다운로드";
+        if(key=="view") return "플레이";
+        return {};
+    }
     if(screen==BrowserTitle) {
         // The optional folder suffix is user data. Preserve spelling and case.
         auto suffix=raw.find(" (");
         if(suffix!=raw.npos && !raw.ends_with(')')) return {};
         auto key=normalize(raw.substr(0,suffix));
         if(key=="map packs" && suffix==raw.npos) return "맵 팩";
+        if(key=="online levels" && suffix==raw.npos) return "온라인 레벨";
+        if((key=="hyped" || key=="hyped levels") && suffix==raw.npos)
+            return std::string(level::lookup(level::data,"hyped"));
         if(key!="my levels" && key!="my online levels") return {};
         std::string title=key=="my levels" ? "내 레벨" : "내 온라인 레벨";
         if(suffix!=raw.npos) title+=raw.substr(suffix);

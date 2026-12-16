@@ -131,7 +131,7 @@ struct Binding final : CCObject {
     bool gold=false,tier=false,panelInk=false;
     Palette lastPalette{};
     ccColor3B lastBase{};
-    float lastWidth=0,lastHeight=0;
+    float lastWidth=0,lastHeight=0,headerWidth=0;
     bool draw(CCLabelBMFont* font) {
         auto str=font->getString();
         View raw=str ? str : "";
@@ -167,7 +167,7 @@ struct Binding final : CCObject {
             auto size=ink->getContentSize();
             // The original short labels have more room inside their buttons
             // or confirmation line than the English glyph bounds suggest.
-            auto available=box.width;
+            auto available=headerWidth>0 ? headerWidth : box.width;
             if(screen==ko::MultiProfile && (raw=="IME" || raw=="to Trash?"))
                 available*=2.f;
             auto factor=ko::versus::fit(available,box.height,size.width,size.height);

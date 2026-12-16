@@ -50,7 +50,7 @@ inline constexpr Entry guides[] = {
      "사용자 곡을 쓴 레벨만 찾으려면 음악에서 사용자 곡을 선택하고 입력란을 비워 두세요."},
 };
 inline constexpr Entry data[] = {
-    {"search info","검색 안내"}, {"hyped","화제"}, {"epic","에픽"},
+    {"search info","검색 안내"}, {"hyped","인기 급상승"}, {"epic","에픽"},
     {"length","길이"}, {"difficulty","난이도"}, {"rating","평가"}, {"rate difficulty","난이도 평가"},
     {"rating guide","평가 안내"}, {"rate demon","데몬 난이도 평가"}, {"request stars","별 요청"},
     {"request moons","달 요청"}, {"stars","별"}, {"moons","달"}, {"orbs","오브"},
