@@ -1,3 +1,13 @@
+# v1.1.0
+
+Added Korean support for **Multi Profile**. The profile list, creation and rename dialogs, reordering, restart prompts, Trash, help and errors now appear in Korean. Profile and account names stay unchanged.
+
+**Multi Profile Korean** is on by default. Reopen **Account > More** after changing it.
+
+**멀티 프로필**의 목록, 프로필 추가와 이름 변경, 순서 변경, 재시작 안내, 휴지통, 도움말과 오류 메시지를 한글로 표시합니다. 프로필 이름과 계정명은 그대로 유지합니다.
+
+**Multi Profile Korean**은 기본으로 켜져 있습니다. 설정을 바꾼 뒤 **계정 > 더 보기**를 다시 여세요.
+
 # v1.0.0
 
 Added Korean profile, friends and notification screens, including request tabs, privacy settings, chat controls, filters and help.

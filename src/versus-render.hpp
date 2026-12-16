@@ -1,4 +1,5 @@
 #pragma once
+#include <Geode/ui/ScrollLayer.hpp>
 #include "versus-layout.hpp"
 #include "versus-ranked.hpp"
 #include <unordered_map>
@@ -134,6 +135,9 @@ struct Binding final : CCObject {
     bool draw(CCLabelBMFont* font) {
         auto str=font->getString();
         View raw=str ? str : "";
+        // A signed-in account can literally be named Guest. The placeholder
+        // is beige while the actual account is blue, set after onEnter.
+        if(screen==ko::MultiProfile && raw=="Guest" && font->getColor()==ccc3(125,219,255)) return false;
         if(placeholder) {
             // The stock input reuses its bitmap for both its prompt and user text.
             // Never copy the actual text into a translation binding.
@@ -161,10 +165,17 @@ struct Binding final : CCObject {
         bool changed=box.width!=lastWidth || box.height!=lastHeight;
         if(changed) {
             auto size=ink->getContentSize();
-            auto factor=ko::versus::fit(box.width,box.height,size.width,size.height);
+            // The original short labels have more room inside their buttons
+            // or confirmation line than the English glyph bounds suggest.
+            auto available=box.width;
+            if(screen==ko::MultiProfile && (raw=="IME" || raw=="to Trash?"))
+                available*=2.f;
+            auto factor=ko::versus::fit(available,box.height,size.width,size.height);
             if(!factor) return false;
             float x=box.width*.5f;
-            if(screen==ko::SocialNotice && font->getAnchorPoint().x<.1f)
+            if(screen==ko::MultiProfile && font->getAnchorPoint().x>.9f)
+                x=box.width-size.width*factor*.5f;
+            if((screen==ko::SocialNotice || screen==ko::MultiProfile) && font->getAnchorPoint().x<.1f)
                 x=size.width*factor*.5f;
             if(screen==ko::EditorPause && (raw.starts_with("Objects:") || raw.starts_with("Length:"))) {
                 // These counters have different centered bounds. Align both
@@ -495,6 +506,13 @@ void checkLobby(CCNode* node,unsigned depth) {
 
 #include "secret-view.hpp"
 #include "social-view.hpp"
+#ifdef GEODE_IS_ARM_MAC
+void* observeProfileSheet();
+void removeProfileSheetObserver(void*);
+#endif
+namespace {
+#include "multi-profile-view.hpp"
+}
 
 // No scene timer. Newly attached cards go through onEnter just like the
 // initial controls. Existing bitmap labels only retranslate changed strings.
@@ -502,6 +520,7 @@ class $modify(KoreanVersusEnter,CCNode) {
     void onEnter() {
         socialView::prepare(this);
         CCNode::onEnter();
+        if(profileView::Picker::content) profileView::entered(this);
         socialView::entered(this);
         secretView::entered(this);
         if(modUI::anyEnabled()) modUI::entered(this);

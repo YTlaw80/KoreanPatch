@@ -2,6 +2,7 @@
 #include <algorithm>
 #include <cstdint>
 #include "secret-rooms.hpp"
+#include "multi-profile.hpp"
 #include "social.hpp"
 #include "official.hpp"
 #include "icon-unlocks.hpp"
@@ -24,7 +25,8 @@ enum Screen : std::uint64_t {
     EditorPause=536870912, EditorSong=1073741824, IconCondition=1u<<31, SecretRoom=1ull<<32,
     BrowserTitle=1ull<<33, SearchPrompt=1ull<<34, AdvancedSearch=1ull<<35, SkipDialog=1ull<<36,
     Social=1ull<<37, SocialFriends=1ull<<38, SocialPrivacy=1ull<<39, SocialPrompt=1ull<<40,
-    SocialRow=1ull<<41, SocialNotice=1ull<<42, SocialAlert=1ull<<43, SocialInfo=1ull<<44, SocialPost=1ull<<45
+    SocialRow=1ull<<41, SocialNotice=1ull<<42, SocialAlert=1ull<<43, SocialInfo=1ull<<44, SocialPost=1ull<<45,
+    MultiProfile=1ull<<46
 };
 // The current options UI is tabbed. Older options screens and platform-
 // specific popups still use the same labels and descriptions.
@@ -387,6 +389,13 @@ inline std::string settingsKey(std::string_view raw) {
     return plainSettingsText(raw,true);
 }
 
+inline std::string_view profileAlert(std::string_view title,std::string_view raw) {
+    auto body=plainSettingsText(raw,false);
+    for(auto const& entry:profiles::alerts)
+        if(entry.title==title && body==entry.source) return entry.text;
+    return {};
+}
+
 inline std::string settingTranslation(std::string_view key) {
     for(auto const& entry:settingHelp) if(key==entry.en) return std::string(entry.kr);
     return {};
@@ -402,6 +411,7 @@ inline std::string achievementCondition(std::string_view raw,bool multiline) {
 }
 
 inline std::string translate(Screen screen,std::string_view raw) {
+    if(screen==MultiProfile) return profiles::control(raw);
     if(screen&socialScreens) {
         using S=social::Scope;
         return social::translate(screen==SocialFriends?S::Friends:screen==SocialPrivacy?S::Privacy:

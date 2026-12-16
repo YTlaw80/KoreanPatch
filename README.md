@@ -2,7 +2,7 @@
 
 [English](#english) · [한국어](#한국어) · [Build / 빌드](#build-빌드) · [Translation sources / 번역 파일](#translation-sources)
 
-**v1.0.0** · Geometry Dash **2.2091** · Geode **6.1.0** · By **ytlaw80**
+**v1.1.0** · Geometry Dash **2.2091** · Geode **6.1.0** · By **ytlaw80**
 
 ## English
 
@@ -16,7 +16,7 @@ Korean Patch translates Geometry Dash menus, profiles, level information, editor
 
 **Platforms** · Windows x64, macOS 14+ on Apple silicon, iOS arm64, Android arm64-v8a and armeabi-v7a
 
-1. Download [ytlaw80.korean_patch.geode](https://github.com/YTlaw80/KoreanPatch/releases/download/v1.0.0/ytlaw80.korean_patch.geode) and the required [Korean Text API](https://github.com/YTlaw80/KoreanText/releases/latest). Place both `.geode` files in Geode’s `mods` folder without extracting them. If you already have Korean Text API enabled, add only the patch.
+1. Download [ytlaw80.korean_patch.geode](https://github.com/YTlaw80/KoreanPatch/releases/download/v1.1.0/ytlaw80.korean_patch.geode) and the required [Korean Text API](https://github.com/YTlaw80/KoreanText/releases/latest). Place both `.geode` files in Geode’s `mods` folder without extracting them. If you already have Korean Text API enabled, add only the patch.
 2. Restart Geometry Dash. Open **Settings → Account**. If you’re signed in, look for **저장** (Save) and **불러오기** (Load). You can check the translation without pressing either button.
 3. To change the font, open **Geode → Korean Text API → Settings → Korean Font → Choose**. Select an installed Korean font or import a TTF or OTF file, then press **Use → Apply**. Reopen the screen.
 
@@ -51,16 +51,19 @@ Open **Geode → Korean Patch → Settings**. Reopen the affected screen after c
 
 ### Supported mods
 
-Geode is the loader. Install any other mods separately. All six switches below are **On** by default. Versions indicate the interfaces used for translation. Platform support varies by mod.
+Geode is the loader. Install any other mods separately. All switches below are **On** by default. Versions indicate the interfaces used for translation. Platform support varies by mod.
 
 | Mod | Setting | Coverage |
 | --- | --- | --- |
+| [Multi Profile](https://github.com/YTlaw80/MultiProfile) (`ytlaw80.multi_profile`) | **Multi Profile Korean** | Create, rename, select and reorder profiles, check restart status, restore or permanently delete profiles, and read help and error messages. |
 | Geode Loader 6.1.0 (`geode.loader`) | **Geode Korean** | Browser, search, sorting, filter tags, checkboxes, installation, updates, download errors and loader settings |
 | Globed 2.3.1 (`dankmeme.globed2`) | **Globed Korean** | Connection status, servers, lobby, rooms, voice chat, emotes, keybinds, settings and tooltips |
 | QOLMod 3.0.0-beta.6 (`thesillydoggo.qolmod`) | **QOL Mod Korean** | Categories, search, favorites, module help, colors, themes, labels and shortcuts. Keep QOLMod in English. |
 | VERSUS 1.1.1 (`tipp7.versus`) | **VERSUS Korean** | Lobby, cosmetics, public and custom rooms, duels, ranked play, spectating, replays, results and reports |
 | Eclipse 1.10.2 (`eclipse.eclipse-menu`) | **Eclipse Korean** | Built-in menus, descriptions and dialogs. [Set up Korean](#eclipse-korean) |
 | Mega Hack v9 (`absolllute.megahack`) | **Mega Hack Korean** | Geode settings and language selection. [Check the Mac requirements](#mega-hack-korean) for extra menu translations. |
+
+**Multi Profile** · Open **Settings → Account → More → Multi Profiles**. Profile names and account names stay as entered. To change the menu language independently of the **Account** setting, toggle **Multi Profile Korean** and reopen **Account → More**. If the macOS input window does not open, paste the name into the profile field.
 
 **VERSUS** preserves tier gradients, player names, room names, chat and timers. Room translations include hosting, rules, map pools, ready checks, quick chat and leaving. Season 2 ranked play covers cup selection, matchmaking, bans, scores, penalties, title unlocks and results.
 
@@ -138,7 +141,7 @@ The [ytlaw80 Noncommercial Derivatives License 1.0](LICENSE.txt) allows modifica
 
 **지원 환경** · Windows x64, Apple Silicon Mac(macOS 14 이상), iOS arm64, Android arm64-v8a·armeabi-v7a
 
-1. [ytlaw80.korean_patch.geode](https://github.com/YTlaw80/KoreanPatch/releases/download/v1.0.0/ytlaw80.korean_patch.geode)와 [Korean Text API](https://github.com/YTlaw80/KoreanText/releases/latest)를 내려받으세요. 두 `.geode` 파일을 압축을 풀지 않고 Geode의 `mods` 폴더에 넣으세요. Korean Text API를 이미 사용 중이라면 패치만 추가하세요.
+1. [ytlaw80.korean_patch.geode](https://github.com/YTlaw80/KoreanPatch/releases/download/v1.1.0/ytlaw80.korean_patch.geode)와 [Korean Text API](https://github.com/YTlaw80/KoreanText/releases/latest)를 내려받으세요. 두 `.geode` 파일을 압축을 풀지 않고 Geode의 `mods` 폴더에 넣으세요. Korean Text API를 이미 사용 중이라면 패치만 추가하세요.
 2. 게임을 다시 시작하고 **설정 → 계정**을 여세요. 로그인 상태에서 **저장**, **불러오기**가 보이면 적용된 것입니다. 버튼을 누를 필요는 없습니다.
 3. 글꼴은 **Geode → Korean Text API → 설정 → Korean Font → Choose**에서 바꿀 수 있습니다. 설치된 한글 글꼴을 고르거나 TTF·OTF 파일을 가져와 **Use → Apply**를 누른 뒤 해당 화면을 다시 여세요.
 
@@ -173,16 +176,19 @@ Eclipse나 Mega Hack을 사용한다면 게임을 종료하거나 패치를 제�
 
 ### 지원 모드
 
-Geode는 모드 로더입니다. 아래의 다른 모드는 원하는 것만 별도로 설치하세요. 번역 옵션 6개는 기본적으로 모두 켜져 있습니다. 표의 버전은 번역 기준이며 지원 플랫폼은 모드마다 다릅니다.
+Geode는 모드 로더입니다. 아래의 다른 모드는 원하는 것만 별도로 설치하세요. 아래 번역 옵션은 기본적으로 모두 켜져 있습니다. 표의 버전은 번역 기준이며 지원 플랫폼은 모드마다 다릅니다.
 
 | 모드 | 설정 | 적용 범위 |
 | --- | --- | --- |
+| [Multi Profile](https://github.com/YTlaw80/MultiProfile) (`ytlaw80.multi_profile`) | **Multi Profile Korean** | 프로필 추가, 이름 변경, 선택, 순서 변경, 재시작 안내, 휴지통 복구와 영구 삭제, 도움말과 오류 메시지 |
 | Geode Loader 6.1.0 (`geode.loader`) | **Geode Korean** | 모드 목록, 검색, 정렬, 필터 태그와 체크박스, 설치, 업데이트, 다운로드 오류와 로더 설정 |
 | Globed 2.3.1 (`dankmeme.globed2`) | **Globed Korean** | 접속 상태, 서버, 로비, 방, 음성 채팅, 감정 표현, 단축키, 설정과 툴팁 |
 | QOLMod 3.0.0-beta.6 (`thesillydoggo.qolmod`) | **QOL Mod Korean** | 분류, 검색, 즐겨찾기, 기능 설명, 색상, 테마, 라벨과 단축키. QOLMod 언어는 영어로 두세요. |
 | VERSUS 1.1.1 (`tipp7.versus`) | **VERSUS Korean** | 로비, 꾸미기, 공개 방과 커스텀 방, 결투, 랭크전, 관전, 리플레이, 결과와 신고 |
 | Eclipse 1.10.2 (`eclipse.eclipse-menu`) | **Eclipse Korean** | 기본 메뉴, 설명과 팝업. [한국어 설정 방법](#eclipse-한국어) |
 | Mega Hack v9 (`absolllute.megahack`) | **Mega Hack Korean** | Geode 설정과 언어 선택. 추가 메뉴 번역은 [Mac 지원 조건](#mega-hack-한국어)을 확인하세요. |
+
+**멀티 프로필** · **설정 → 계정 → 더 보기 → 멀티 프로필**에서 확인하세요. 프로필 이름과 계정명은 입력한 그대로 표시합니다. **Account**와 별개로 **Multi Profile Korean**을 켜거나 끌 수 있습니다. 설정을 바꾼 뒤 **계정 → 더 보기**를 다시 여세요. Mac에서 한글 입력 창이 열리지 않으면 프로필 이름 칸에 붙여넣으세요.
 
 **VERSUS**는 티어별 그라데이션, 플레이어와 방 이름, 채팅 내용과 타이머를 유지합니다. 방장 메뉴, 규칙, 맵 목록, 준비 상태, 빠른 채팅과 나가기 확인을 번역합니다. 시즌 2 랭크전에서는 컵 선택, 매칭, 맵 제외, 점수, 페널티, 칭호 해금과 결과까지 지원합니다.
 
@@ -324,6 +330,7 @@ These links point into the source ZIP or repository. Rebuild after editing compi
 | Secret rooms | 비밀 방과 대화 | [secret-rooms.inc](src/secret-rooms.inc) |
 | Unlock rules | 아이콘 획득 조건 | [icon-unlocks.txt](resources/ytlaw80.korean_patch/icon-unlocks.txt) |
 | Editor | 편집기와 트리거 | [editor-pause.hpp](src/editor-pause.hpp), [trigger-text.hpp](src/trigger-text.hpp), [triggers.hpp](src/triggers.hpp) |
+| Multi Profile | 멀티 프로필 메뉴와 팝업 | [multi-profile.hpp](src/multi-profile.hpp) |
 | Geode and Globed | 로더·Globed 메뉴와 툴팁 | [mod-ui.inc](src/mod-ui.inc), [globed-help.inc](src/globed-help.inc) |
 | QOLMod | 설정과 설명 | [qol-strings.inc](src/qol-strings.inc) |
 | VERSUS | 메뉴, 수치, 랭크전과 방 | [versus-strings.hpp](src/versus-strings.hpp), [versus-values.hpp](src/versus-values.hpp), [versus-ranked.hpp](src/versus-ranked.hpp), [versus-room.hpp](src/versus-room.hpp) |

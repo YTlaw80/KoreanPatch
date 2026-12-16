@@ -18,6 +18,31 @@
 int main() {
     using namespace ko;
     {
+        std::set<std::string_view> controls, alerts;
+        for(auto [source,text]:profiles::controls) {
+            if(!controls.insert(source).second || text.empty() || translate(MultiProfile,source)!=text) return 171;
+        }
+        for(auto [title,body,text]:profiles::alerts) {
+            if(!alerts.insert(body).second || text.empty() || profileAlert(title,body)!=text ||
+               !profileAlert("Other mod",body).empty() || !profileAlert(title,std::string(body)+" extra").empty()) return 172;
+        }
+        if(profileAlert("Multi Profiles","Choose <cg>Select</c> and then <cy>Restart</c> to switch\nprofiles. Use the trash can to restore deleted profiles.").empty() ||
+           !profileAlert("Trash","Restart to switch, or select Playing to cancel.").empty() ||
+           translate(MultiProfile,"Main   Playing")!="메인   사용 중" ||
+           translate(MultiProfile,"#12   Next launch")!="12번   다음 실행" ||
+           translate(MultiProfile,"#3   Check!")!="3번   확인 필요!" ||
+           translate(MultiProfile,"#8")!="8번" ||
+           !translate(MultiProfile,"#3Player   Playing").empty() ||
+           !translate(MultiProfile,"Main   Player").empty() ||
+           !translate(Account,"Multi Profiles").empty()) return 173;
+        for(auto name:{"Delete","Guest","Main","Locked","Select","Trash","Added","내 프로필"}) {
+            if(profiles::rowLabel(name,false,true)) return 174;
+        }
+        if(!profiles::rowLabel(" ",true,true) || !profiles::rowLabel("Locked",true,false) ||
+           !profiles::rowLabel("Guest",false,false) || profiles::rowLabel("Select",false,false)) return 175;
+        std::cout<<"Verified "<<controls.size()<<" Multi Profile controls, "<<alerts.size()<<" alerts, slot states and name isolation.\n";
+    }
+    {
         auto expand=[](std::string_view pattern) {
             std::string text(pattern);
             for(auto [key,value]:{std::pair{"{name}","User_80"},{"{n}","12"}}) {

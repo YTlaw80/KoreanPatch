@@ -23,6 +23,10 @@ Korean graphics adapted from **GDKP v2.207.0 by bpforest** (bpforest.gdkp), used
 
 You can switch each group off in the patch settings. Reopen a screen to apply changes. Some dialogs, help text and image labels remain in English. Keep **Korean Text API** installed.
 
+## Multi Profile Korean
+
+With Multi Profile installed, open **Settings > Account > More > Multi Profiles**. The patch translates profile management, restart prompts, Trash, help and alerts. Profile and account names stay unchanged. **Multi Profile Korean** is on by default. Reopen **Account > More** after changing it.
+
 ## Globed Korean
 Translates connection status, server selection, the lobby, public and private rooms, voice chat, emotes, keybinds, settings and tooltips in Globed 2.3.1. **Globed Korean** is on by default. Reopen the Globed screen after changing this setting.
 
@@ -57,6 +61,10 @@ Translates lobby, room settings, ranked matches, duels, results and help in Vers
 - 게임 종료 확인, 제작 메뉴 버튼, 검색, 일시정지와 통계 화면을 지원합니다.
 
 패치 설정에서 항목별로 번역을 끌 수 있습니다. 설정을 바꾼 뒤 해당 화면을 다시 여세요. 일부 팝업, 도움말과 이미지 속 글자는 영어로 남을 수 있습니다. 패치를 사용하려면 **Korean Text API**를 계속 활성화해 두세요.
+
+## 멀티 프로필 한국어 지원
+
+Multi Profile을 설치하면 **설정 > 계정 > 더 보기 > 멀티 프로필**에서 프로필 관리, 재시작 안내, 휴지통, 도움말과 경고를 한글로 볼 수 있습니다. 프로필 이름과 계정명은 그대로 표시합니다. **Multi Profile Korean**은 기본으로 켜져 있습니다. 설정을 바꾼 뒤 **계정 > 더 보기**를 다시 여세요.
 
 ## Globed 한국어 지원
 

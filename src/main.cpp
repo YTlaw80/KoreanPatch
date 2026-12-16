@@ -657,7 +657,7 @@ void walk(CCNode* node,ko::Screen screen,std::string_view levelName,
           std::string_view creatorName={},unsigned depth=0) {
     if(!node || depth>14 || typeinfo_cast<CCTextInputNode*>(node) ||
         typeinfo_cast<geode::TextInput*>(node) || typeinfo_cast<geode::Label*>(node)) return;
-    // Leave namespaced mod controls, including Multi Profiles, alone.
+    // Namespaced controls use their own scoped translations.
     if(depth && node->getID().view().find('/')!=std::string_view::npos) return;
     auto id=node->getID().view();
     if((screen==ko::Account || screen==ko::Support || screen==ko::Settings || screen==ko::SkipDialog) &&
@@ -771,6 +771,11 @@ void localize(CCNode* root,ko::Screen screen,std::string_view levelName={},std::
 }
 
 
+namespace profileView {
+    extern bool active;
+    bool message(CCNode*,MultilineBitmapFont*,std::string_view);
+}
+
 // Plain FLAlertLayer dialogs may have a null delegate and outlive the
 // dropdown that opened them. Identify the stock body once at show time.
 // Limit the search to text containers, never player input or a mod's menu.
@@ -790,6 +795,7 @@ bool stockDialog(CCNode* root,ko::Screen parent,CCNode* node=nullptr,unsigned de
             raw+=label->getString();
             if(raw.size()>1024) return false;
         }
+        if(profileView::active && profileView::message(root,font,raw)) return true;
         auto msg=ko::popup::lookup(raw);
         if(!msg.group && !parent) {
             // A known settings explanation can also open from the main menu.
@@ -965,6 +971,7 @@ bool versusAlert(CCNode* main,std::string_view kind) {
 
 $on_game(Loaded) {
     modUI::load();
+    profileView::load();
 #ifdef GEODE_IS_ARM_MAC
     if(ko::mega::dictionary::connected) {
         if(ko::mega::dictionary::applied) log::info("Mega Hack Korean dictionary applied");
@@ -983,7 +990,11 @@ class $modify(KoreanDropDown,GJDropDownLayer) {
         GJDropDownLayer::showLayer(instant);
         auto kind=geode::cocos::getObjectName(this);
         if(kind=="OptionsLayer") localize(this,ko::Settings);
-        else if(kind=="AccountLayer" || kind=="AccountHelpLayer") localize(this,ko::Account);
+        else if(kind=="AccountLayer" || kind=="AccountHelpLayer") {
+            localize(this,ko::Account);
+            if(profileView::active && kind=="AccountHelpLayer")
+                profileView::buttons(getChildByIDRecursive("ytlaw80.multi_profile/multi-profiles-button"));
+        }
         else if(kind=="SupportLayer") localize(this,ko::Support);
         else if(kind=="StatsLayer") localize(this,ko::Stats);
     }
@@ -996,6 +1007,10 @@ class $modify(KoreanDropDown,GJDropDownLayer) {
 class $modify(KoreanPopup,FLAlertLayer) {
     void show() {
         auto kind=geode::cocos::getObjectName(this);
+        if(profileView::active && profileView::prepare(this,kind)) {
+            FLAlertLayer::show();
+            return;
+        }
         // Mark stock dialogs before show() enters the scene. VERSUS custom
         // layers are identified from their namespace and need no traversal.
         bool owned=vsui::active && ko::versus::room::alertKind(kind) && versusAlert(m_mainLayer,kind);
