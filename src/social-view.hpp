@@ -46,7 +46,7 @@ inline void prepare(CCNode* node) {
         if(type==CommentType::Account) value=Scope::Post;
         else if(type==CommentType::FriendRequest) value=Scope::Panel;
     }
-    if(nested && (kind=="ReportPopup" || kind=="LevelPickerPopup" ||
+    if(nested && (kind=="LevelPickerPopup" ||
                   kind=="UploadActionPopup" || kind=="CommentOptionsPopup")) value=Scope::Panel;
     if(value==Scope::None || !enabled("account") || !korean_text::get() || Panel::index().contains(node)) return;
     auto marker=new Panel(node,value,kind);
@@ -90,6 +90,7 @@ inline ko::Screen route(CCNode* leaf,View raw,bool block) {
         if(auto it=Panel::index().find(node);it!=Panel::index().end()) {
             auto page=it->second;
             if(input) return !block && input->m_textLabel==leaf ? ko::SocialPrompt : ko::Screen{};
+            if(page->kind=="ReportPopup" && button) return ko::ReportAction;
             if(page->scope==Scope::Post && button) return ko::SocialPost;
             if(notice) return ko::SocialNotice;
             if(rows && !button) return ko::SocialRow;

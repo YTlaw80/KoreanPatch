@@ -1,3 +1,13 @@
+# v1.2.1
+
+- Localized account registration and login prompts. Submit now uses the appropriate Korean action for signing up, logging in, posting, reporting and rating.
+- The editor list now shows **보기** for View. Added Korean prompts for copying, moving and deleting levels and lists.
+- Made settings, key bindings and trigger help faster to look up while preserving screen-specific translations and animation IDs.
+
+- 회원가입과 로그인 입력 안내를 번역했습니다. Submit은 화면에 따라 가입하기, 로그인, 올리기, 신고하기, 제출로 표시됩니다.
+- 편집기 목록의 View를 **보기**로 바꾸고 레벨과 리스트의 복사, 순서 이동, 삭제 확인 문구를 번역했습니다.
+- 설정, 단축키, 트리거 도움말의 번역 조회 속도를 개선했습니다. 화면별 번역과 애니메이션 ID는 그대로 유지됩니다.
+
 # v1.2.0
 
 Added **Release Radar Korean** for the update list, compatibility checks, notifications, settings, installation warnings, errors and restart prompts. Toggle it separately from **Geode Korean** and reopen RR.

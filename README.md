@@ -2,7 +2,7 @@
 
 [English](#english) · [한국어](#한국어) · [Build / 빌드](#build-빌드) · [Translation sources / 번역 파일](#translation-sources)
 
-**v1.2.0** · Geometry Dash **2.2091** · Geode **6.1.0** · By **ytlaw80**
+**v1.2.1** · Geometry Dash **2.2091** · Geode **6.1.0** · By **ytlaw80**
 
 ## English
 

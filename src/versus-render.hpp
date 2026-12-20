@@ -143,7 +143,8 @@ struct Binding final : CCObject {
             // Never copy the actual text into a translation binding.
             auto parent=font->getParent();
             auto input=typeinfo_cast<CCTextInputNode*>(parent);
-            if(screen==ko::SearchPrompt || screen==ko::SocialPrompt) {
+            bool nativePrompt=screen==ko::SearchPrompt || screen==ko::SocialPrompt || screen==ko::FormPrompt;
+            if(nativePrompt) {
                 // Scrollable fields can nest the bitmap under a content node.
                 for(unsigned i=0;!input && parent && i<3;++i) {
                     parent=parent->getParent();
@@ -153,7 +154,7 @@ struct Binding final : CCObject {
             if(!input || input->m_textLabel!=font || !input->m_textField ||
                input->m_textField->getCharCount()!=0) return false;
             if(raw!=original) {
-                if(screen!=ko::SearchPrompt && screen!=ko::SocialPrompt && domain!=ko::modui::QolUI) return false;
+                if(!nativePrompt && domain!=ko::modui::QolUI) return false;
                 setInk(raw,resolve(raw));
             }
         }

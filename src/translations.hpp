@@ -9,6 +9,7 @@
 #include "collections.hpp"
 #include "settings-help.hpp"
 #include "key-actions.hpp"
+#include "phrase-index.hpp"
 #include "triggers.hpp"
 #include "level-data.hpp"
 #include "editor-pause.hpp"
@@ -26,7 +27,8 @@ enum Screen : std::uint64_t {
     BrowserTitle=1ull<<33, SearchPrompt=1ull<<34, AdvancedSearch=1ull<<35, SkipDialog=1ull<<36,
     Social=1ull<<37, SocialFriends=1ull<<38, SocialPrivacy=1ull<<39, SocialPrompt=1ull<<40,
     SocialRow=1ull<<41, SocialNotice=1ull<<42, SocialAlert=1ull<<43, SocialInfo=1ull<<44, SocialPost=1ull<<45,
-    MultiProfile=1ull<<46, RadarDialog=1ull<<47, BrowserAction=1ull<<48
+    MultiProfile=1ull<<46, RadarDialog=1ull<<47, BrowserAction=1ull<<48, EditorListAction=1ull<<49,
+    LoginForm=1ull<<50, FormPrompt=1ull<<51, RatingDialog=1ull<<52, ReportAction=1ull<<53
 };
 // The current options UI is tabbed. Older options screens and platform-
 // specific popups still use the same labels and descriptions.
@@ -43,8 +45,8 @@ inline Screen settingsScreen(std::string_view name) {
     return Screen{};
 }
 inline constexpr unsigned options=Settings|Video|Parental|Game;
-inline constexpr unsigned accounts=Account|Privacy|Form;
-inline constexpr unsigned panels=options|accounts|Support|Stats|Search;
+inline constexpr auto accounts=Account|Privacy|Form|LoginForm|FormPrompt;
+inline constexpr auto panels=options|accounts|Support|Stats|Search;
 struct Phrase { std::uint64_t screens; std::string_view en,kr; };
 inline constexpr Phrase phrases[] = {
     {panels,"ok","확인"}, {panels,"cancel","취소"}, {panels,"back","뒤로"},
@@ -239,11 +241,11 @@ inline constexpr Phrase phrases[] = {
     {Account|Support,"yes","예"}, {Account|Support,"no","아니요"},
     {Account|Support,"open","열기"}, {Account|Support,"info","도움말"},
     {Account|Support,"warning","경고"}, {Account|Support,"confirm","확인"},
-    {Account,"delete","삭제"}, {Account,"account needed","계정 필요"},
+    {Account|Support,"delete","삭제"}, {Account,"account needed","계정 필요"},
     {Account,"too fast","잠시만요"}, {Account,"collect more","별이 더 필요해요"},
     {Account,"created","가입 완료"}, {Account,"login success","로그인 성공"},
     {Account,"login failed","로그인 실패"}, {Account,"backup failed","백업 실패"},
-    {Account,"sync failed","불러오기 실패"}, {Account,"error","오류"},
+    {Account,"sync failed","불러오기 실패"}, {Account|Support|Form,"error","오류"},
     {Account,"account","계정"}, {Account|Form,"log in","로그인"},
     {Account|Form,"login","로그인"}, {Account|Form,"register","회원 가입"},
     {Account,"save","저장"}, {Account,"load","불러오기"},
@@ -257,6 +259,14 @@ inline constexpr Phrase phrases[] = {
     {Account,"linked to account:","연결된 계정:"},
     {Account,"create an account to back up and load your data from the cloud","계정을 만들면 클라우드에 저장하고 불러올 수 있어요."},
     {Account,"create an account to backup and sync your data","계정을 만들어 데이터를 저장하고 동기화하세요."},
+    {Form,"submit","가입하기"},
+    {Form,"minimum 8 characters","8자 이상 입력하세요."},
+    {Form,"invalid characters","허용되지 않는 문자가 있습니다."},
+    {Form,"too common","너무 흔한 비밀번호입니다."},
+    {Form,"too short. minimum 3 characters","3자 이상 입력하세요."},
+    {Form,"too short. minimum 6 characters","6자 이상 입력하세요."},
+    {Form,"something went wrong.","오류가 발생했습니다."},
+    {Form,"weak","약함"}, {Form,"good","보통"}, {Form,"strong","강함"}, {Form,"epic","매우 강함"},
     {Form,"username is already in use","이미 사용 중인 사용자명입니다."},
     {Form,"email is already in use","이미 사용 중인 이메일입니다."},
     {Form,"cannot use this email","사용할 수 없는 이메일입니다."},
@@ -294,6 +304,14 @@ inline constexpr Phrase phrases[] = {
     {Support,"rating system","평가 기준"}, {Support,"leaderboards","순위표"},
     {Support,"low detail mode","저사양 모드"}, {Support,"ldm","저사양 모드"},
     {Support,"links","링크"}, {Support,"contact","문의"},
+    {Support,"clone level","레벨 복사"}, {Support,"clone list","리스트 복사"},
+    {Support,"clone","복사"}, {Support,"copy","복사"}, {Support,"move","이동"},
+    {Support,"move to top","맨 위로 이동"}, {Support,"move to bottom","맨 아래로 이동"},
+    {Support,"delete level","레벨 삭제"}, {Support,"delete list","리스트 삭제"},
+    {Support,"remove server level","서버에서 레벨 삭제"}, {Support,"remove server list","서버에서 리스트 삭제"},
+    {Support,"remove","삭제"}, {Support,"delete failed","삭제 실패"},
+    {Support,"level deleted","레벨 삭제 완료"}, {Support,"list deleted","리스트 삭제 완료"},
+    {Support,"unrate","평가 취소"}, {Support,"unrate level","레벨 평가 취소"}, {Support,"unrate list","리스트 평가 취소"},
     {Support,"privacy","개인정보 처리방침"}, {Support,"tos","이용 약관"},
     {Support,"req","권한 요청"}, {Support,"send email","이메일 보내기"},
     {Stats,"stats","통계"}, {Stats,"total jumps:","총 점프:"}, {Stats,"total attempts:","총 시도:"},
@@ -397,8 +415,7 @@ inline std::string_view profileAlert(std::string_view title,std::string_view raw
 }
 
 inline std::string settingTranslation(std::string_view key) {
-    for(auto const& entry:settingHelp) if(key==entry.en) return std::string(entry.kr);
-    return {};
+    return std::string(phraseIndex<settingHelp>.find(key));
 }
 
 inline std::string achievementCondition(std::string_view raw,bool multiline) {
@@ -411,6 +428,29 @@ inline std::string achievementCondition(std::string_view raw,bool multiline) {
 }
 
 inline std::string translate(Screen screen,std::string_view raw) {
+    // The game reuses Submit and Epic across unrelated dialogs.
+    if(screen==LoginForm) {
+        if(normalize(raw)=="submit") return "로그인";
+        screen=Form;
+    }
+    if(screen==FormPrompt) {
+        auto key=normalize(raw);
+        if(key=="username" || key=="password" || key=="confirm password" ||
+           key=="email" || key=="verify email") return translate(Form,key);
+        return {};
+    }
+    if(screen==ReportAction) return normalize(raw)=="submit" ? "신고하기" : translate(Social,raw);
+    if(screen==RatingDialog) {
+        auto key=settingsKey(raw);
+        if(key=="submit") return "제출";
+        if(key=="suggest rating") return "평점 제안";
+        if(key=="advisor: rate demon") return "평가자: 데몬 난이도 평가";
+        if(key=="rate stars") return "별 평가";
+        if(key=="rate moons") return "달 평가";
+        if(key=="advisor: suggest stars") return "평가자: 별 제안";
+        if(key=="advisor: suggest moons") return "평가자: 달 제안";
+        return translate(LevelData,raw);
+    }
     if(screen==MultiProfile) return profiles::control(raw);
     if(screen&socialScreens) {
         using S=social::Scope;
@@ -418,6 +458,7 @@ inline std::string translate(Screen screen,std::string_view raw) {
             screen==SocialPrompt?S::Prompt:screen==SocialRow?S::Row:screen==SocialNotice?S::Notice:
             screen==SocialAlert?S::Alert:screen==SocialInfo?S::Info:screen==SocialPost?S::Post:S::Panel,raw);
     }
+    if(screen==EditorListAction) return normalize(raw)=="view" ? "보기" : "";
     if(screen==BrowserAction) {
         auto key=normalize(raw);
         if(key=="get it" || key=="get it!") return "다운로드";
@@ -513,7 +554,7 @@ inline std::string translate(Screen screen,std::string_view raw) {
     if(screen==Bindings) {
         if(raw.size()>640) return {};
         auto key=normalize(raw);
-        for(auto const& action:keyActions) if(key==action.en) return std::string(action.kr);
+        if(auto text=phraseIndex<keyActions>.find(key); !text.empty()) return std::string(text);
         screen=Settings;
     }
     bool settings=(screen & options) || screen==HelpBody;
@@ -544,13 +585,15 @@ inline std::string translate(Screen screen,std::string_view raw) {
             key.resize(colon+1);
         }
     }
-    for(auto const& p:phrases) if((p.screens & screen) && key==p.en) return std::string(p.kr)+extra;
+    if(auto text=phraseIndex<phrases>.find(key,screen); !text.empty()) {
+        std::string result(text);
+        result+=extra;
+        return result;
+    }
     if(screen==Search || screen==Pause || screen==OfficialPage)
         return level::translate(settingsKey(raw),raw,screen!=Search);
     // The same controls can appear in the main settings and pause menus.
-    if(screen==Game) {
-        for(auto const& p:phrases) if((p.screens & Settings) && key==p.en) return std::string(p.kr);
-    }
+    if(screen==Game) return std::string(phraseIndex<phrases>.find(key,Settings));
     return {};
 }
 }

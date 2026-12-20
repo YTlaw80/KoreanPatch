@@ -79,10 +79,10 @@ void main() {
 // Some translations are shared by full screens and dialogs. Check their
 // owner only when binding them, never while drawing a frame.
 inline bool panel(ko::Screen screen,CCNode* owner) {
-    if(screen & (ko::MultiProfile | ko::RadarDialog | ko::socialScreens | ko::options | ko::accounts | ko::Support | ko::Stats | ko::Bindings |
+    if(screen & (ko::MultiProfile | ko::RadarDialog | ko::RatingDialog | ko::ReportAction | ko::socialScreens | ko::options | ko::accounts | ko::Support | ko::Stats | ko::Bindings |
                  ko::SkipDialog | ko::SecretRoom | ko::HelpBody | ko::Trigger | ko::TriggerHelp | ko::QuitDialog |
                  ko::LevelHelp | ko::Unlock | ko::IconCondition | ko::ListRewards |
-                 ko::PathPage | ko::TimedTitle | ko::BrowserTitle | ko::BrowserAction | ko::AdvancedSearch)) return true;
+                 ko::PathPage | ko::TimedTitle | ko::BrowserTitle | ko::BrowserAction | ko::EditorListAction | ko::AdvancedSearch)) return true;
     if(screen==ko::LevelData || screen==ko::LevelRecord || screen==ko::Search) {
         for(auto node=owner;node;node=node->getParent())
             if(typeinfo_cast<FLAlertLayer*>(node)) return true;

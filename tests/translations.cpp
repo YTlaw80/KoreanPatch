@@ -418,6 +418,26 @@ int main() {
             }
         }
     }
+    struct FormCase { Screen screen; std::string_view original, expected; };
+    for(auto [screen,original,expected]:{
+        FormCase{Form,"SUBMIT","가입하기"}, FormCase{LoginForm,"Submit","로그인"},
+        FormCase{ReportAction,"Submit","신고하기"}, FormCase{SocialPost,"Submit","올리기"},
+        FormCase{RatingDialog,"Submit","제출"}, FormCase{RatingDialog,"Rate Stars","별 평가"},
+        FormCase{RatingDialog,"Rate Demon","데몬 난이도 평가"}, FormCase{LevelData,"Submit",""},
+        FormCase{FormPrompt,"Username","사용자명"}, FormCase{FormPrompt,"Confirm Password","비밀번호 확인"},
+        FormCase{FormPrompt,"Verify Email","이메일 확인"}, FormCase{FormPrompt,"Submit",""},
+        FormCase{FormPrompt,"Weak",""}, FormCase{LoginForm,"Forgot Password","비밀번호 찾기"},
+        FormCase{Form,"Too short. Minimum 3 characters","3자 이상 입력하세요."},
+        FormCase{LoginForm,"Too short. Minimum 6 characters","6자 이상 입력하세요."},
+        FormCase{Form,"Minimum 8 characters","8자 이상 입력하세요."},
+        FormCase{Form,"Weak","약함"}, FormCase{Form,"Good","보통"}, FormCase{Form,"Strong","강함"},
+        FormCase{Form,"Epic","매우 강함"}, FormCase{LevelData,"Epic","에픽"},
+        FormCase{Form,"Too common","너무 흔한 비밀번호입니다."}, FormCase{Form,"SomePlayer_2",""},
+        FormCase{Account,"Submit",""}, FormCase{Search,"Submit",""}, FormCase{Social,"Submit",""}
+    }) if(translate(screen,original)!=expected) {
+        std::cerr<<"Form mismatch: "<<original<<" in "<<screen<<"\n"; return 191;
+    }
+    if(social::scope("ReportPopup")!=social::Scope::Panel) return 192;
     if(wrap("Enable Quick\nCheckpoints","빠른 체크포인트 켜기")!="빠른\n체크포인트 켜기" ||
        wrap("Single line","빠른 체크포인트 켜기")!="빠른 체크포인트 켜기" ||
        wrap("A\nB","한글")!="한글") return 5;
@@ -450,6 +470,8 @@ int main() {
        !expect(BrowserAction,"GET IT!","다운로드") ||
        !expect(BrowserAction,"View","플레이") ||
        !expect(BrowserAction,"View Profile","") ||
+       !expect(EditorListAction,"View","보기") || !expect(EditorListAction,"VIEW","보기") ||
+       !expect(EditorListAction,"View Profile","") || !expect(EditorListAction,"Get It","") ||
        !expect(LevelRow,"View","") || !expect(LevelRow,"Get It","") ||
        !expect(LevelRow,"Online Levels","") || !expect(LevelRow,"Hyped","") ||
        !expect(BrowserTitle,"My Online Levels","내 온라인 레벨") ||
@@ -914,6 +936,13 @@ int main() {
 
     {
         std::set<std::string_view> bodies;
+        auto deletion=popup::lookup("Are you sure you want to <cr>delete</c> this level?\n<cy>This action cannot be undone.</c>");
+        auto server=popup::lookup("Do you want to <cr>delete</c> this <cg>list</c> from the <cl>server</c>? <cy>(Your list will no longer be available online)</c>");
+        if(deletion.group!=popup::Menus || deletion.text.find("되돌릴 수 없습니다")==std::string::npos ||
+           server.group!=popup::Menus || server.text.find("온라인")==std::string::npos ||
+           !expect(Support,"Remove Server List","서버에서 리스트 삭제") || !expect(Support,"DELETE","삭제") ||
+           !expect(Support,"Move to Top","맨 위로 이동") || !expect(Support,"Copy","복사") ||
+           !expect(Form,"Copy","") || popup::lookup("Do you want to delete this level from the server?").group) return 193;
         for(auto [group,key,text]:popup::messages) {
             std::string wrapped(key);
             std::replace(wrapped.begin(),wrapped.end(),' ','\n');

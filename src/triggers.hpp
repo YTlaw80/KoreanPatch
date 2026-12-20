@@ -3,7 +3,7 @@
 #include <algorithm>
 #include <iterator>
 #include <string>
-#include <vector>
+#include <unordered_map>
 
 namespace ko {
 inline bool triggerScreen(std::string_view kind) {
@@ -31,32 +31,40 @@ inline std::string triggerKey(std::string_view raw) {
 inline std::string triggerDescription(std::string_view raw) {
     if(raw.size()<14 || raw.size()>4096) return {};
     // Bitmap font wrapping can split words and remove spaces around color tags.
-    static auto const keys=[] {
-        std::vector<std::string> result;
-        for(auto const& entry:triggerHelp) result.push_back(triggerKey(entry.en));
-        return result;
-    }();
-    auto key=triggerKey(raw);
-    for(size_t i=0;i<keys.size();++i) {
-        if(key==keys[i]) return std::string(triggerHelp[i].kr);
-        // Animate appends a varying list of numbered animation names.
-        // Keep the live ID mapping rather than guessing a list per object.
-        if(keys[i].ends_with("specifiestheanimation:") && key.starts_with(keys[i])) {
-            auto split=raw.find(':');
-            if(split==raw.npos) return {};
-            auto suffix=raw.substr(split+1);
-            if(suffix.find_first_of("0123456789")==suffix.npos) return {};
-            std::string result(triggerHelp[i].kr);
-            result+='\n';
-            for(size_t n=0;n<suffix.size();) {
-                auto tag=suffix.substr(n,4);
-                if(tag=="</c>" || (tag.size()==4 && tag.starts_with("<c") && tag[3]=='>')) n+=4;
-                else result+=suffix[n++];
+    struct HelpIndex {
+        std::unordered_map<std::string,std::string_view> exact;
+        std::string animation;
+        std::string_view animationText;
+        HelpIndex() {
+            exact.reserve(std::size(triggerHelp));
+            for(auto const& entry:triggerHelp) {
+                auto key=triggerKey(entry.en);
+                if(key.ends_with("specifiestheanimation:")) {
+                    animation=key;
+                    animationText=entry.kr;
+                }
+                exact.try_emplace(std::move(key),entry.kr);
             }
-            return result;
         }
+    };
+    static HelpIndex const index;
+    auto key=triggerKey(raw);
+    auto it=index.exact.find(key);
+    if(it!=index.exact.end()) return std::string(it->second);
+    // Animate appends live animation IDs. Preserve them verbatim.
+    if(index.animation.empty() || !key.starts_with(index.animation)) return {};
+    auto split=raw.find(':');
+    if(split==raw.npos) return {};
+    auto suffix=raw.substr(split+1);
+    if(suffix.find_first_of("0123456789")==suffix.npos) return {};
+    std::string result(index.animationText);
+    result+='\n';
+    for(size_t n=0;n<suffix.size();) {
+        auto tag=suffix.substr(n,4);
+        if(tag=="</c>" || (tag.size()==4 && tag.starts_with("<c") && tag[3]=='>')) n+=4;
+        else result+=suffix[n++];
     }
-    return {};
+    return result;
 }
 
 inline std::string_view triggerField(std::string_view key) {
@@ -87,9 +95,10 @@ inline std::string triggerTranslation(std::string_view raw,bool info) {
     auto name=triggerField(triggerKey(raw.substr(0,colon)));
     if(name.empty()) return {};
     auto value=raw.substr(colon+1);
-    if(triggerKey(value)=="mixed") return std::string(name)+": 혼합";
+    auto valueKey=triggerKey(value);
+    if(valueKey=="mixed") return std::string(name)+": 혼합";
     if(value.find_first_not_of(" \t+-0123456789.,%xX/")!=value.npos) return {};
-    if(!triggerKey(value).empty() && value.find_first_of("0123456789")==value.npos) return {};
+    if(!valueKey.empty() && value.find_first_of("0123456789")==value.npos) return {};
     return std::string(name)+std::string(raw.substr(colon));
 }
 }

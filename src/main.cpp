@@ -36,6 +36,8 @@
 #include <Geode/modify/AchievementCell.hpp>
 #include <Geode/modify/AchievementBar.hpp>
 #include <Geode/binding/MultilineBitmapFont.hpp>
+#include <Geode/binding/AccountRegisterLayer.hpp>
+#include <Geode/binding/AccountLoginLayer.hpp>
 #include <Geode/binding/TextArea.hpp>
 #include "level-style.hpp"
 #include <cmath>
@@ -663,22 +665,23 @@ void walk(CCNode* node,ko::Screen screen,std::string_view levelName,
     auto id=node->getID().view();
     if((screen==ko::Account || screen==ko::Support || screen==ko::Settings || screen==ko::SkipDialog) &&
        geode::cocos::getObjectName(node)=="MultilineBitmapFont" && node->getChildByID("condition"_spr)) return;
-    if(screen==ko::LevelRow || screen==ko::LevelData || screen==ko::LevelRecord) {
+    if(screen==ko::LevelRow || screen==ko::LevelData || screen==ko::LevelRecord || screen==ko::RatingDialog) {
         if(id=="level-name" || id=="level-name-label" || id=="creator-name" || id=="creator-button" ||
            id=="song-name" || id=="song-label" || id=="level-song" || id=="custom-songs-widget" ||
            id=="song-name-label" || id=="description-input" || id=="level-name-input") return;
         if(geode::cocos::getObjectName(node)=="CustomSongWidget") return;
     }
-    if(screen==ko::LevelRow || screen==ko::LevelData || screen==ko::Search || screen==ko::OfficialPage) {
+    if(screen==ko::LevelRow || screen==ko::LevelData || screen==ko::RatingDialog || screen==ko::Search || screen==ko::OfficialPage) {
         if(auto sprite=typeinfo_cast<CCSprite*>(node)) DifficultyCaption::attach(sprite);
     }
     // On LevelPage the second line of each achievement is a standalone
     // "Normal Mode" or "Practice Mode". Only the progress headers should
     // translate. The separate achievement list still uses Condition.
     if(screen==ko::OfficialPage && geode::cocos::getObjectName(node)=="MultilineBitmapFont") return;
-    // Translate the complete verification prompt before looking at its rows.
+    // Match wrapped account notices and verification prompts before their rows.
     // Keep independent stat lines and unknown text on the regular path.
-    if(screen==ko::LevelRecord && geode::cocos::getObjectName(node)=="MultilineBitmapFont" &&
+    if((screen==ko::LevelRecord || screen==ko::Account || screen==ko::Form || screen==ko::LoginForm) &&
+       geode::cocos::getObjectName(node)=="MultilineBitmapFont" &&
        TranslatedBlock::attach(static_cast<MultilineBitmapFont*>(node),screen)) return;
     if(screen==ko::Trigger && geode::cocos::getObjectName(node)=="IDNameInput") return;
     if((screen==ko::Trigger || screen==ko::TriggerHelp || screen==ko::LevelHelp ||
@@ -752,6 +755,8 @@ ko::Screen settingsParent(CCNode* popup) {
         if(node==popup || !node->isVisible()) continue;
         auto kind=geode::cocos::getObjectName(node);
         if(ko::secret::room(kind)) return ko::SecretRoom;
+        if(kind=="AccountRegisterLayer") return ko::Form;
+        if(kind=="AccountLoginLayer") return ko::LoginForm;
         if(kind=="GJPathPage" || kind=="GJPathsLayer") return ko::PathPage;
         if(ko::triggerScreen(kind)) return ko::TriggerHelp;
         if(kind=="LevelInfoLayer" || kind=="LevelBrowserLayer" || kind=="EditLevelLayer" ||
@@ -767,7 +772,7 @@ ko::Screen settingsParent(CCNode* popup) {
 void localize(CCNode* root,ko::Screen screen,std::string_view levelName={},std::string_view creatorName={}) {
     auto group=(screen==ko::Trigger || screen==ko::TriggerHelp)?"triggers":
         (screen & ko::accounts)?"account":
-        (screen & (ko::LevelData|ko::LevelRow|ko::LevelRecord|ko::LevelHelp|ko::Stats|ko::Pause|ko::Search|ko::Creator|ko::QuitDialog|ko::Game|ko::OfficialPage|ko::IconCondition|ko::Condition|ko::Unlock))?"menus":"settings";
+        (screen & (ko::RatingDialog|ko::LevelData|ko::LevelRow|ko::LevelRecord|ko::LevelHelp|ko::Stats|ko::Pause|ko::Search|ko::Creator|ko::QuitDialog|ko::Game|ko::OfficialPage|ko::IconCondition|ko::Condition|ko::Unlock))?"menus":"settings";
     if(enabled(group) && korean_text::get()) walk(root,screen,levelName,creatorName);
 }
 
@@ -883,9 +888,9 @@ $execute {
 
 namespace {
 bool bindTextButton(CCLabelBMFont* label,ko::Screen screen) {
-    // Search changes the opacity and text of labels as filters toggle.
+    // Filters and form validation can change both text and opacity.
     // Render in their own draw pass so disabled/selected states stay intact.
-    if(screen==ko::Search && !label->getIsBatched()) {
+    if((screen==ko::Search || screen==ko::Form || screen==ko::LoginForm) && !label->getIsBatched()) {
         vsui::Binding::bind(label,screen);
         return true;
     }
@@ -1005,6 +1010,34 @@ class $modify(KoreanDropDown,GJDropDownLayer) {
 #include "icon-unlocks-view.hpp"
 #include "search-view.hpp"
 
+namespace {
+void accountForm(FLAlertLayer* layer,bool registration) {
+    if(!enabled("account") || !korean_text::get()) return;
+    auto screen=registration ? ko::Form : ko::LoginForm;
+    walk(layer,screen,{});
+    // Validation and strength labels may start out empty. Bind the stock
+    // labels once so their next value is translated on the first draw.
+    auto status=[screen](CCLabelBMFont* label) {
+        if(label && !label->getIsBatched()) vsui::Binding::bind(label,screen);
+    };
+    if(registration) {
+        auto form=static_cast<AccountRegisterLayer*>(layer);
+        for(auto input:{form->m_usernameField,form->m_passwordField,form->m_confirmPasswordField,
+                        form->m_emailField,form->m_verifyEmailField})
+            searchView::prompt(input,ko::FormPrompt);
+        for(auto label:{form->m_usernameLabel,form->m_passwordLabel,form->m_passwordInfoLabel,
+                        form->m_confirmPasswordLabel,form->m_emailLabel,form->m_verifyEmailLabel})
+            status(label);
+    } else {
+        auto form=static_cast<AccountLoginLayer*>(layer);
+        searchView::prompt(form->m_usernameInput,ko::FormPrompt);
+        searchView::prompt(form->m_passwordInput,ko::FormPrompt);
+        status(form->m_usernameLabel);
+        status(form->m_passwordLabel);
+    }
+}
+}
+
 class $modify(KoreanPopup,FLAlertLayer) {
     void show() {
         auto kind=geode::cocos::getObjectName(this);
@@ -1026,12 +1059,14 @@ class $modify(KoreanPopup,FLAlertLayer) {
         else if(kind=="FoundListsPopup" || kind.ends_with("::FoundListsPopup"))
             collectionPopup(this,ko::ListRewards);
         else if(kind=="GJPathRewardPopup") collectionPopup(this,ko::PathPage);
-        else if(kind=="AccountLoginLayer" || kind=="AccountRegisterLayer") localize(this,ko::Form);
+        else if(kind=="AccountLoginLayer" || kind=="AccountRegisterLayer")
+            accountForm(this,kind=="AccountRegisterLayer");
         else if(kind=="GJAccountSettingsLayer") {
             if(!socialView::Panel::index().contains(this)) localize(this,ko::Privacy);
         }
         else if(kind=="RateLevelLayer" || kind=="RateStarsLayer" || kind=="RateDemonLayer" ||
-                kind=="GJRateLevelLayer" || kind=="GJRateLevelListLayer") localize(this,ko::LevelData);
+                kind=="RateStarsModLayer" || kind=="GJRateLevelLayer" || kind=="GJRateLevelListLayer")
+            localize(this,ko::RatingDialog);
         else if(kind=="LevelStatsInfoPopup") StatsSync::install(static_cast<LevelStatsInfoPopup*>(static_cast<FLAlertLayer*>(this)));
         else if(kind=="DeathTrackerPopup" || kind=="DeathStatsPopup") localize(this,ko::LevelRecord);
         else if(kind=="ItemInfoPopup" && enabled("menus") && korean_text::get()) {
@@ -1085,7 +1120,7 @@ class $modify(KoreanSetupPopup,SetupTriggerPopup) {
                 m_fields->page=m_page;
                 schedule(schedule_selector(KoreanSetupPopup::checkTriggerPage),.05f);
             }
-        } else if(kind=="GJRateLevelLayer" || kind=="GJRateLevelListLayer") localize(this,ko::LevelData);
+        } else if(kind=="GJRateLevelLayer" || kind=="GJRateLevelListLayer") localize(this,ko::RatingDialog);
         else if(kind=="DeathStatsPopup") localize(this,ko::LevelRecord);
         else if(auto screen=ko::settingsScreen(kind)) localize(this,screen);
     }
@@ -1122,15 +1157,19 @@ class $modify(KoreanKeybindings,KeybindingsLayer) {
 class $modify(KoreanLevelCell,LevelCell) {
     void loadFromLevel(GJGameLevel* level) {
         LevelCell::loadFromLevel(level);
-        if(level) searchView::action(m_button);
-        if(level) localize(this,ko::LevelRow,level->m_levelName.c_str(),level->m_creatorName.c_str());
+        if(!level) return;
+        if(level->m_levelType==GJLevelType::Editor) searchView::editorAction(this);
+        else searchView::action(m_button);
+        localize(this,ko::LevelRow,level->m_levelName.c_str(),level->m_creatorName.c_str());
     }
 };
 
 class $modify(KoreanListCell,LevelListCell) {
     void loadFromList(GJLevelList* list) {
         LevelListCell::loadFromList(list);
-        if(list) localize(this,ko::LevelRow,list->m_listName.c_str(),list->m_creatorName.c_str());
+        if(!list) return;
+        searchView::editorAction(this);
+        localize(this,ko::LevelRow,list->m_listName.c_str(),list->m_creatorName.c_str());
     }
 };
 

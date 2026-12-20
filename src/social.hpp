@@ -26,7 +26,7 @@ inline Scope scope(View kind) {
         "GJMessagePopup","GJWriteMessagePopup","FriendPickerPopup","NewThreadPopup",
         "ThreadViewPopup","ThreadMessageOptionsPopup","ThreadOptionsPopup","InvitesPopup",
         "ThreadRequestPopup","RenameThreadPopup","ThreadDescPopup","ThreadSearchPopup",
-        "MemberListPopup"
+        "MemberListPopup","ReportPopup"
     };
     return std::find(std::begin(pages),std::end(pages),kind)==std::end(pages)?Scope::None:Scope::Panel;
 }

@@ -3,13 +3,13 @@
 namespace searchView {
 using namespace geode::prelude;
 
-void prompt(CCTextInputNode* input) {
+void prompt(CCTextInputNode* input,ko::Screen screen=ko::SearchPrompt) {
     if(!input || !input->m_textField || !input->m_textLabel) return;
     auto label=input->m_textLabel;
     if(label->getIsBatched() || vsui::Binding::find(label)) return;
     // This label may already show a saved query. Resolve the prompt only
     // while the field is empty, including after switching search modes.
-    auto state=vsui::Binding::bind(label,ko::SearchPrompt);
+    auto state=vsui::Binding::bind(label,screen);
     state->placeholder=true;
     state->bitmap=true;
 }
@@ -40,6 +40,19 @@ void action(CCMenuItemSpriteExtra* button) {
     if(!button || !enabled("menus") || !korean_text::get()) return;
     auto sprite=typeinfo_cast<ButtonSprite*>(button->getNormalImage());
     if(sprite && sprite->m_label) vsui::bindButton(sprite->m_label,ko::BrowserAction);
+}
+
+// LevelListCell has no button field. Only match a View button owned by
+// this row, never a level, list or creator whose name happens to be View.
+void editorAction(TableViewCell* cell) {
+    if(!enabled("menus") || !korean_text::get()) return;
+    auto sprite=geode::cocos::findFirstChildRecursive<ButtonSprite>(cell,[cell](ButtonSprite* item) {
+        auto button=typeinfo_cast<CCMenuItemSpriteExtra*>(item->getParent());
+        if(!button || button->m_pListener!=cell || button->getNormalImage()!=item) return false;
+        auto raw=item->m_label ? item->m_label->getString() : nullptr;
+        return raw && !ko::translate(ko::EditorListAction,raw).empty();
+    });
+    if(sprite) vsui::bindButton(sprite->m_label,ko::EditorListAction);
 }
 
 void controls(CCNode* node,CCLabelBMFont* track,unsigned depth=0) {

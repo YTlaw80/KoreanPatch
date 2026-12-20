@@ -3,7 +3,7 @@
   "gd": {"win": "2.2091", "mac": "2.2091", "ios": "2.2091", "android": "2.2091"},
   "id": "ytlaw80.korean_patch",
   "name": "Korean Patch",
-  "version": "v1.2.0",
+  "version": "v1.2.1",
   "developer": "ytlaw80",
   "links": {"source": "https://github.com/YTlaw80/KoreanPatch"},
   "description": "Korean UI for Geometry Dash, its editor, Multi Profile, Release Radar, Globed, VERSUS and Eclipse. GDKP artwork by bpforest.",
