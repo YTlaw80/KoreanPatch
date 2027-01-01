@@ -1,3 +1,11 @@
+# v1.2.2
+
+- Rebuilt Korean Patch for Geode 6.2.1 with the updated Geometry Dash 2.2091 bindings.
+- Korean Text API is required. We recommend v1.0.3 for this build.
+
+- Geode 6.2.1과 최신 Geometry Dash 2.2091 바인딩에 맞춰 빌드했습니다.
+- Korean Text API가 필요합니다. 이번 빌드에는 v1.0.3을 권장합니다.
+
 # v1.2.1
 
 - Localized account registration and login prompts. Submit now uses the appropriate Korean action for signing up, logging in, posting, reporting and rating.

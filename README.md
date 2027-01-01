@@ -2,7 +2,7 @@
 
 [English](#english) · [한국어](#한국어) · [Build / 빌드](#build-빌드) · [Translation sources / 번역 파일](#translation-sources)
 
-**v1.2.1** · Geometry Dash **2.2091** · Geode **6.1.0** · By **ytlaw80**
+**v1.2.2** · Geometry Dash **2.2091** · Geode **6.2.1** · By **ytlaw80**
 
 ## English
 
@@ -57,7 +57,7 @@ Geode is the loader. Install any other mods separately. All switches below are *
 | --- | --- | --- |
 | [Multi Profile](https://github.com/YTlaw80/MultiProfile) (`ytlaw80.multi_profile`) | **Multi Profile Korean** | Create, rename, select and reorder profiles, check restart status, restore or permanently delete profiles, and read help and error messages. |
 | Release Radar 1.0.0 (`ytlaw80.release_radar`) | **Release Radar Korean** | Update list, compatibility checks, API limits, notifications, settings, installation warnings, errors and restart prompts |
-| Geode Loader 6.1.0 (`geode.loader`) | **Geode Korean** | Browser, search, sorting, filter tags, checkboxes, installation, updates, download errors and loader settings |
+| Geode Loader 6.2.1 (`geode.loader`) | **Geode Korean** | Browser, search, sorting, filter tags, checkboxes, installation, updates, download errors and loader settings |
 | Globed 2.3.1 (`dankmeme.globed2`) | **Globed Korean** | Connection status, servers, lobby, rooms, voice chat, emotes, keybinds, settings and tooltips |
 | QOLMod 3.0.0-beta.6 (`thesillydoggo.qolmod`) | **QOL Mod Korean** | Categories, search, favorites, module help, colors, themes, labels and shortcuts. Keep QOLMod in English. |
 | VERSUS 1.1.1 (`tipp7.versus`) | **VERSUS Korean** | Lobby, cosmetics, public and custom rooms, duels, ranked play, spectating, replays, results and reports |
@@ -185,7 +185,7 @@ Geode는 모드 로더입니다. 아래의 다른 모드는 원하는 것만 별
 | --- | --- | --- |
 | [Multi Profile](https://github.com/YTlaw80/MultiProfile) (`ytlaw80.multi_profile`) | **Multi Profile Korean** | 프로필 추가, 이름 변경, 선택, 순서 변경, 재시작 안내, 휴지통 복구와 영구 삭제, 도움말과 오류 메시지 |
 | Release Radar 1.0.0 (`ytlaw80.release_radar`) | **Release Radar Korean** | 업데이트 목록, 호환성 검사, API 요청 한도, 알림, 설정, 설치 경고, 오류 및 재시작 안내 |
-| Geode Loader 6.1.0 (`geode.loader`) | **Geode Korean** | 모드 목록, 검색, 정렬, 필터 태그와 체크박스, 설치, 업데이트, 다운로드 오류와 로더 설정 |
+| Geode Loader 6.2.1 (`geode.loader`) | **Geode Korean** | 모드 목록, 검색, 정렬, 필터 태그와 체크박스, 설치, 업데이트, 다운로드 오류와 로더 설정 |
 | Globed 2.3.1 (`dankmeme.globed2`) | **Globed Korean** | 접속 상태, 서버, 로비, 방, 음성 채팅, 감정 표현, 단축키, 설정과 툴팁 |
 | QOLMod 3.0.0-beta.6 (`thesillydoggo.qolmod`) | **QOL Mod Korean** | 분류, 검색, 즐겨찾기, 기능 설명, 색상, 테마, 라벨과 단축키. QOLMod 언어는 영어로 두세요. |
 | VERSUS 1.1.1 (`tipp7.versus`) | **VERSUS Korean** | 로비, 꾸미기, 공개 방과 커스텀 방, 결투, 랭크전, 관전, 리플레이, 결과와 신고 |
@@ -268,7 +268,7 @@ Run commands from the project root. Clone [Korean Text API](https://github.com/Y
 
 | Requirement / 준비물 | Details / 세부 사항 |
 | --- | --- |
-| Toolchain / 도구 | CMake 3.25+, C++23, Geode SDK 6.1.0, Geometry Dash 2.2091 bindings |
+| Toolchain / 도구 | CMake 3.25+, C++23, Geode SDK 6.2.1, Geometry Dash 2.2091 bindings |
 | Korean Text API | `../KoreanText/include` or `KOREAN_TEXT_INCLUDE` → folder containing `KoreanText/API.hpp` / 헤더가 있는 상위 폴더 |
 | macOS | `KOREAN_PATCH_DEPS`, `.deps` or `../KoreanText/.deps` → `sdk`, `bindings`, `cache`, `Codegen` |
 | Windows x64 | Visual Studio C++, `GEODE_SDK`, `GEODE_BINDINGS_REPO_PATH` |

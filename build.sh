@@ -4,6 +4,7 @@ cd "$(dirname "$0")"
 target=${1:-all}
 deps="${KOREAN_PATCH_DEPS:-$PWD/.deps}"
 if [[ ! -d "$deps" ]]; then deps="$PWD/../KoreanText/.deps"; fi
+if [[ -f "$deps/6.2.1/sdk/VERSION" ]]; then deps="$deps/6.2.1"; fi
 export KOREAN_PATCH_DEPS="$deps"
 export GEODE_SDK="$deps/sdk"
 export GEODE_BINDINGS_REPO_PATH="$deps/bindings"
@@ -26,7 +27,11 @@ build_native() {
   local dir="build/$arch"
   mkdir -p "$dir/bindings/codegen"
   cp "$deps/Codegen" "$dir/bindings/codegen/Codegen"
-  cmake -S . -B "$dir" -DGEODE_DISABLE_CLI_CALLS=ON -DCMAKE_BUILD_TYPE=Release \
+  local configure=(cmake)
+  if [[ -f "$dir/CMakeCache.txt" ]] && ! grep -qxF 'GEODE_VERSION_FULL:INTERNAL=6.2.1' "$dir/CMakeCache.txt"; then
+    configure+=(--fresh)
+  fi
+  "${configure[@]}" -S . -B "$dir" -DGEODE_DISABLE_CLI_CALLS=ON -DCMAKE_BUILD_TYPE=Release \
     -DCPM_SOURCE_CACHE="$deps/cache" -DSKIP_BUILDING_CODEGEN=ON "$@"
   cmake --build "$dir" -j "${JOBS:-5}"
   local binary="$dir/$mod.$suffix"
